@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option 1: Kelly's Plan - CompanyCam Pricing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12 fade-in">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Choose Your Plan
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8">
+                Option 1: Kelly's Plan
+            </p>
+            
+            <!-- Billing Toggle -->
+            <div class="inline-flex items-center bg-white rounded-lg p-1 shadow-sm">
+                <button id="monthlyBtn" class="px-4 md:px-6 py-2 rounded-md transition-colors bg-blue-600 text-white">
+                    Monthly
+                </button>
+                <button id="annualBtn" class="px-4 md:px-6 py-2 rounded-md transition-colors text-gray-700 hover:text-gray-900">
+                    Annual <span class="text-green-600 font-semibold ml-1">(Save 20%)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div id="pricingGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <!-- Cards will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Marketing Suite Add-On -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-12 fade-in">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Marketing Suite Add-On</h3>
+                        <p class="text-gray-600">Available for all tiers</p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <div class="text-2xl md:text-3xl font-bold text-gray-900" id="marketingPrice">$79/month</div>
+                        <div class="text-sm text-gray-600">or $63/month annual</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm text-gray-700">EZ Promo</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm text-gray-700">Showcase widget</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm text-gray-700">SEO</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm text-gray-700">AI Portfolios</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm text-gray-700">Reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="text-center text-sm text-gray-600 fade-in">
+            <p>* Advanced financial features included in Business and Enterprise tiers</p>
+        </div>
+    </div>
+
+    <script>
+        const tiers = [
+            {
+                name: 'Starter',
+                tagline: 'Single-user entry point',
+                monthlyPrice: 39,
+                annualPrice: 31,
+                perUser: true,
+                includes: '1 user + unlimited storage',
+                features: [
+                    'Unlimited photos (up to 5-min video)',
+                    'Unlimited projects',
+                    'Photo markup & annotations',
+                    'Basic templates (5 max)',
+                    'Guest sharing for clients',
+                    'Portfolio site',
+                    '10 AI actions/month'
+                ]
+            },
+            {
+                name: 'Team',
+                tagline: 'Most Popular - Multi-user collaboration',
+                monthlyPrice: 72,
+                annualPrice: 58,
+                monthlyPerUser: 29,
+                annualPerUser: 23,
+                includes: '3 users + unlimited storage',
+                popular: true,
+                features: [
+                    'Everything in Starter, plus:',
+                    '10-minute premium videos',
+                    'Real-time team sync',
+                    'Pages, Checklists, & Tasks',
+                    'Before & Afters, Galleries',
+                    'Accept payments on-site',
+                    'Reports & unlimited templates',
+                    '1 integration',
+                    '25 AI actions/month'
+                ]
+            },
+            {
+                name: 'Business',
+                tagline: 'Unlimited usage & advanced tools',
+                monthlyPrice: 102,
+                annualPrice: 82,
+                monthlyPerUser: 39,
+                annualPerUser: 31,
+                includes: '3 users + unlimited storage',
+                features: [
+                    'Everything in Team, plus:',
+                    'AI-powered summaries & reports',
+                    'Digital signatures',
+                    'Reviews & website gallery',
+                    'Job costing & invoicing*',
+                    'Company dashboard & analytics',
+                    'Unlimited integrations',
+                    'Advanced financial tools*',
+                    'Unlimited AI actions'
+                ]
+            },
+            {
+                name: 'Enterprise',
+                tagline: 'For 50+ employees',
+                custom: true,
+                includes: 'Contact Sales',
+                features: [
+                    'Everything in Business, plus:',
+                    'SSO & corporate portal',
+                    'API access & custom integrations',
+                    'Dedicated account management',
+                    'Enterprise compliance & security',
+                    'Multi-region support',
+                    'Advanced financial tracking*'
+                ]
+            }
+        ];
+
+        let billingCycle = 'monthly';
+        let selectedTier = null;
+
+        function renderCards() {
+            const grid = document.getElementById('pricingGrid');
+            grid.innerHTML = '';
+
+            tiers.forEach(tier => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:shadow-xl ${
+                    tier.popular ? 'ring-2 ring-blue-600 relative' : ''
+                } ${selectedTier === tier.name ? 'ring-2 ring-green-600' : ''} fade-in`;
+
+                let priceDisplay, perUserDisplay = '';
+                if (tier.custom) {
+                    priceDisplay = 'Custom';
+                } else if (tier.perUser) {
+                    priceDisplay = `$${billingCycle === 'monthly' ? tier.monthlyPrice : tier.annualPrice}`;
+                } else {
+                    priceDisplay = `$${billingCycle === 'monthly' ? tier.monthlyPrice : tier.annualPrice}`;
+                    const perUser = billingCycle === 'monthly' ? tier.monthlyPerUser : tier.annualPerUser;
+                    perUserDisplay = `<div class="text-lg text-gray-700">+ $${perUser}/user after 3</div>`;
+                }
+
+                card.innerHTML = `
+                    ${tier.popular ? '<div class="bg-blue-600 text-white text-center py-2 text-sm font-semibold">MOST POPULAR</div>' : ''}
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">${tier.name}</h3>
+                        <p class="text-sm text-gray-600 mb-4 h-10">${tier.tagline}</p>
+                        
+                        <div class="mb-6">
+                            <div class="text-4xl font-bold text-gray-900 mb-2">
+                                ${priceDisplay}
+                                ${!tier.custom && !tier.perUser ? '<span class="text-lg text-gray-600">/mo base</span>' : ''}
+                                ${tier.perUser ? '<span class="text-lg text-gray-600">/user</span>' : ''}
+                            </div>
+                            ${perUserDisplay}
+                            <div class="text-sm text-gray-600 mt-2">${tier.includes}</div>
+                            ${billingCycle === 'annual' && !tier.custom ? '<div class="text-sm text-green-600 font-semibold mt-1">Billed annually</div>' : ''}
+                        </div>
+
+                        <button onclick="selectTier('${tier.name}')" class="w-full py-3 rounded-lg font-semibold transition-colors mb-6 ${
+                            tier.custom
+                                ? 'bg-gray-900 text-white hover:bg-gray-800'
+                                : selectedTier === tier.name
+                                ? 'bg-green-600 text-white'
+                                : 'bg-blue-600 text-white hover:bg-blue-700'
+                        }">
+                            ${tier.custom ? 'Contact Sales' : selectedTier === tier.name ? 'Selected' : 'Select Plan'}
+                        </button>
+
+                        <div class="space-y-3">
+                            ${tier.features.map(feature => `
+                                <div class="flex items-start">
+                                    <svg class="w-5 h-5 text-green-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span class="text-sm text-gray-700">${feature}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function selectTier(tierName) {
+            selectedTier = tierName;
+            renderCards();
+        }
+
+        function setBilling(cycle) {
+            billingCycle = cycle;
+            document.getElementById('monthlyBtn').className = cycle === 'monthly' 
+                ? 'px-4 md:px-6 py-2 rounded-md transition-colors bg-blue-600 text-white'
+                : 'px-4 md:px-6 py-2 rounded-md transition-colors text-gray-700 hover:text-gray-900';
+            document.getElementById('annualBtn').className = cycle === 'annual'
+                ? 'px-4 md:px-6 py-2 rounded-md transition-colors bg-blue-600 text-white'
+                : 'px-4 md:px-6 py-2 rounded-md transition-colors text-gray-700 hover:text-gray-900';
+            
+            document.getElementById('marketingPrice').textContent = cycle === 'monthly' ? '$79/month' : '$63/month';
+            renderCards();
+        }
+
+        document.getElementById('monthlyBtn').addEventListener('click', () => setBilling('monthly'));
+        document.getElementById('annualBtn').addEventListener('click', () => setBilling('annual'));
+
+        // Initial render
+        renderCards();
+    </script>
+</body>
+</html>
